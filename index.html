@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accra SHS - Complete IS Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        header { margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-area h1 { font-size: 26px; color: #1e3a8a; font-weight: 700; }
+        .logo-area p { color: #64748b; margin-top: 4px; font-size: 14px; }
+        .live-badge { background-color: #dcfce7; color: #15803d; padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+
+        /* Navigation System across all 4 levels */
+        .tabs { display: flex; gap: 8px; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; font-size: 14px; font-weight: 600; color: #64748b; padding: 10px 16px; cursor: pointer; border-radius: 6px; border: 1px solid transparent; }
+        .tab-btn.active { background-color: #1e3a8a; color: white; }
+        .tab-btn:hover:not(.active) { background-color: #f1f5f9; border-color: #cbd5e1; }
+
+        .tab-content { display: none; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .tab-content.active { display: block; }
+
+        h2 { color: #1e3a8a; margin-bottom: 15px; font-size: 22px; }
+        .section-desc { color: #64748b; font-size: 14px; margin-bottom: 25px; line-height: 1.5; }
+
+        /* 1. TPS Layout */
+        .excel-panel { border: 2px dashed #cbd5e1; padding: 30px; text-align: center; border-radius: 8px; }
+        .excel-btn { background-color: #16a34a; color: white; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+        .excel-btn:hover { background-color: #15803d; }
+
+        /* 2. MIS Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: #f8fafc; color: #1e3a8a; font-weight: 600; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge.danger { background-color: #fee2e2; color: #991b1b; }
+
+        /* 3. DSS Analytics Grid */
+        .dss-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-top: 20px; }
+        .dss-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; }
+
+        /* 4. EIS Dashboard View */
+        .flash-alert-bar { background-color: #fee2e2; border-left: 6px solid #ef4444; color: #991b1b; padding: 20px; border-radius: 8px; margin-bottom: 25px; animation: alert-glow 2.5s infinite; }
+        @keyframes alert-glow {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .kpi-card { background: #f8fafc; padding: 20px; border-radius: 8px; border-top: 4px solid #1e3a8a; }
+        .kpi-title { font-size: 12px; text-transform: uppercase; color: #64748b; font-weight: 600; }
+        .kpi-value { font-size: 32px; font-weight: 700; color: #0f172a; margin: 10px 0; }
+        .progress-container { background-color: #cbd5e1; border-radius: 9999px; height: 6px; overflow: hidden; margin-bottom: 5px; }
+        .progress-fill { background-color: #2563eb; height: 100%; }
+        .kpi-desc { font-size: 12px; color: #059669; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <h1>ACCRA SENIOR HIGH SCHOOL</h1>
+            <p>Integrated Information System Transformation Portal</p>
+        </div>
+        <div class="live-badge">🟢 Cloud Connected</div>
+    </header>
+
+    <!-- Interactive Navigation Sidebar/Tabs covering all requirements -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tps-tab')">1️⃣ Design the TPS</button>
+        <button class="tab-btn" onclick="switchTab('mis-tab')">2️⃣ Design the MIS</button>
+        <button class="tab-btn" onclick="switchTab('dss-tab')">3️⃣ Design the DSS</button>
+        <button class="tab-btn" onclick="switchTab('eis-tab')">4️⃣ Design the EIS (Headmistress View)</button>
+    </div>
+
+    <!-- ==========================================
+         1. TRANSACTION PROCESSING SYSTEM (TPS)
+         ========================================== -->
+    <div id="tps-tab" class="tab-content active">
+        <h2>Transaction Processing System (TPS) Gateway</h2>
+        <p class="section-desc">
+            <strong>Objective:</strong> Automates daily raw transactions to eliminate manual 3-day delays and grading calculation errors.<br>
+            <strong>Data Captured:</strong> Attendance metrics (Student ID, Date, Presence status) and Academics (Course code, Assessment Type, Grades) entered by subject teachers.
+        </p>
+        <div class="excel-panel">
+            <img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="Excel Logo">
+            <h3 style="margin: 10px 0;">Automated Grade & Attendance Ledger Sync</h3>
+            <p style="color: #64748b; margin-bottom: 15px; font-size: 14px;">Upload standard termly classroom spreadsheets directly to update live cloud records instantly.</p>
+            <button class="excel-btn" onclick="simulateExcel()">📁 Upload Class Spreadsheet (.xlsx)</button>
+            <p id="tps-status" style="margin-top: 15px; color: #16a34a; font-weight: 600; display: none;"></p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. MANAGEMENT INFORMATION SYSTEM (MIS)
+         ========================================== -->
+    <div id="mis-tab" class="tab-content">
+        <h2>Management Information System (MIS) Reports</h2>
+        <p class="section-desc">Structured, scheduled summaries generated out of the database supporting strategic decision workflows for Heads of Departments and Administrators.</p>
+        
+        <h3>⚠️ Exception Report: Chronic High-Risk Student Absenteeism</h3>
+        <p style="font-size:12px; color:gray; margin-bottom: 5px;">Automatically triggered when score falls below 45% or absenteeism exceeds 15%.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Program</th>
+                    <th>Attendance Rate</th>
+                    <th>CA Score Avg</th>
+                    <th>Trigger Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SHS-0014</td>
+                    <td>Kwame Mensah</td>
+                    <td>General Arts</td>
+                    <td style="color:#dc2626; font-weight:600;">64.2%</td>
+                    <td>41.5%</td>
+                    <td><span class="badge danger">Immediate Parent Call Required</span></td>
+                </tr>
+                <tr>
+                    <td>SHS-0042</td>
+                    <td>Ama Serwaa</td>
+                    <td>Business</td>
+                    <td>82.1%</td>
+                    <td style="color:#dc2626; font-weight:600;">38.0%</td>
+                    <td><span class="badge danger">Academic Probation Tracker</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==========================================
+         3. DECISION SUPPORT SYSTEM (DSS)
+         ========================================== -->
+    <div id="dss-tab" class="tab-content">
+        <h2>Decision Support System (DSS) Engine</h2>
+        <p class="section-desc">Answers the PTA Chairman's core inquiry: <em>"Which students are at risk of failing WASSCE this year?"</em> using predictive statistical trend alignment[cite: 1].</p>
+        
+        <div class="dss-grid">
+            <div class="dss-card">
+                <h4 style="color:#1e3a8a; margin-bottom:10px;">Input Variables Evaluated:</h4>
+                <ul style="padding-left:18px; font-size:13px; color:#334155; line-height:1.8;">
+                    <li>1. Continuous Assessment (CA) scores[cite: 1]</li>
+                    <li>2. Historical Mock exam results[cite: 1]</li>
+                    <li>3. Active real-time attendance rates[cite: 1]</li>
+                    <li>4. Core subject legacy failure tracks[cite: 1]</li>
+                </ul>
+            </div>
+            <div class="dss-card">
+                <h4 style="color:#1e3a8a; margin-bottom:10px;">DSS Output Status Analysis</h4>
+                <p style="font-size:13px; color:#475569; margin-bottom:10px;">Statistical multi-variant risk calculation profile ($40\%$ Attendance + $60\%$ Academic tests)[cite: 1]:</p>
+                <div style="background: white; padding: 12px; border-radius: 6px; border-left: 4px solid #ef4444; font-size: 13px;">
+                    <strong>🔴 Red Hazard Zone (High Risk):</strong> 42 Students predicted to underperform without immediate mandatory intervention[cite: 1].
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. EXECUTIVE INFORMATION SYSTEM (EIS)
+         ========================================== -->
+    <div id="eis-tab" class="tab-content">
+        <!-- KPI 5 Flashing Header Signal -->
+        <div class="flash-alert-bar">
+            <h3 style="font-size: 14px; font-weight:700; margin-bottom:4px;">🚨 KPI 5: CRITICAL ACTION ALERTS</h3>
+            <p style="font-size: 13px;">• CRITICAL: 3 Classes have missed &gt;20% attendance this week[cite: 1].<br>• ALERT: 42 Students flagged at High Risk of Academic Failure[cite: 1].</p>
+        </div>
+
+        <h2>Executive Information System (EIS) Morning View</h2>
+        <p class="section-desc">Real-time morning tracking parameters rendered directly onto the Headmistress's screen instantly[cite: 1].</p>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">1. Total Enrolment & Attendance</div>
+                <div class="kpi-value">94.1%</div>
+                <p class="kpi-desc">1,800+ Live Presence Verified[cite: 1]</p>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">2. Syllabus Coverage Progress</div>
+                <div class="kpi-value">76.0%</div>
+                <div class="progress-container"><div class="progress-fill" style="width: 76%;"></div></div>
+                <p class="kpi-desc">Term Goals on track[cite: 1]</p>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">3. WASSCE Readiness Indicator</div>
+                <div class="kpi-value" id="eis-wassce">85.2%</div>
+                <p class="kpi-desc" style="color:#b45309;">⚠️ Predictive Passing Tracker[cite: 1]</p>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">4. Operational Budget Position</div>
+                <div class="kpi-value">Stable</div>
+                <p class="kpi-desc">Revenue Cycles Secure[cite: 1]</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function simulateExcel() {
+        const status = document.getElementById('tps-status');
+        status.style.display = 'block';
+        status.style.color = '#b45309';
+        status.innerText = "⏳ Direct Ledger parsing... compiling cross-checks across all 11 subject areas...";
+        
+        setTimeout(() => {
+            status.style.color = '#16a34a';
+            status.innerText = "✅ Transaction Completed. Grade arrays synchronized securely. 0 calculation discrepancies identified.";
+            document.getElementById('eis-wassce').innerText = "89.4%";
+        }, 1800);
+    }
+</script>
+
+</body>
+</html>
